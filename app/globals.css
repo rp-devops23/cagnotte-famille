@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+  --color-sea: #0e7c86;
+  --color-sea-dark: #0a5c63;
+  --color-sea-light: #d6f1f2;
+  --color-sun: #ffb627;
+  --color-sun-light: #fff3d6;
+  --color-coral: #f26b5b;
+  --color-coral-light: #fde3e0;
+  --color-leaf: #3a9d5d;
+  --color-leaf-light: #dcf2e3;
+  --color-sand: #fbf7f0;
+  --color-ink: #1f2a37;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+@utility card {
+  @apply rounded-3xl bg-white p-5 shadow-[0_2px_12px_rgba(31,42,55,0.06)] ring-1 ring-black/5;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-bold transition active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100;
+}
+@utility btn-primary {
+  @apply btn bg-sea text-white hover:bg-sea-dark;
+}
+@utility btn-ghost {
+  @apply btn bg-black/5 text-ink hover:bg-black/10;
+}
+@utility input {
+  @apply w-full rounded-2xl border border-black/10 bg-white px-4 py-2.5 outline-none focus:border-sea focus:ring-2 focus:ring-sea/20;
+}
+@utility label {
+  @apply mb-1 block text-sm font-bold text-ink/70;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold;
+}
+@utility h-display {
+  font-family: var(--font-display);
 }
